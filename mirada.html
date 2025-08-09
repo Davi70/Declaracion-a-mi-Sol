@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La primera vez que te ví</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="background"></canvas>
+
+  <div class="texto-recuadro">
+    <center><h1>La primera vez que te ví👀💘</h1></center>
+    La ironia de la vida, antes de acercarme hacia a ti tenia tiempo viendote desde lejos.
+    Quizá suene acosador, pero que importa. Al verte por primera vez a la distancia entendi que me enamore.
+    No supe en que momento no podía dejarte de ver pero no dejabas de aparecer en todos lados.
+    <br>
+    Recuerdo casi con exactitud la primera vez que me acerque a ti. <br>
+    Fue un jueves 6 de marzo, en esa fecha realice mi concurso estatal.
+    En cuanto te vi en ese lugar no paraba de buscarte para verte aunque sea de reojo.
+    Tú fuiste la primera que tuvo acercamiento, debido a que diste varias vueltas frente de mi y viendome fijamente,
+    entre tu grupo de amigas se acercaron a nuestro stand para preguntar de mi proyecto,
+    sinceramente en ese momento quede cautivado, el primer contacto visual que tuve hacia ti fue hermoso, me dejaste sin palabras.
+    Mi amigo y yo notamos que no podias dejar de verme y quiso que yo continuara con la charla. Pero a quien le meinto,
+    en ese momento deje de ser yo mismo y quede atonito de verte y no me salieron las palabras para explicarte el proyecto
+    Te alejaste y no te quise perder y emprendi mi busqueda....
+  </div>
+
+  <div class="btn-inferior">
+    <button onclick="location.href='enamoramiento.html'">Continuar historia ---></button>
+  </div>
+
+  <iframe src="musica.html" style="display:none;" id="music-frame"></iframe>
+
+  <script src="script.js"></script>
+
+  <!-- Script para iniciar música automáticamente -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Intentar reproducir al cargar
+    window.addEventListener("load", () => {
+      music.play().catch(() => {
+        // Si el navegador bloquea, iniciar en el primer clic/toque
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("touchstart", () => music.play(), { once: true });
+      });
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

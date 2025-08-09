@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como me entere que me gustabas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="background"></canvas>
+
+  <div class="texto-recuadro">
+    <center><h1>Como me entere que me gustabas💓🧡</h1></center>
+    Descubri que esaba enamorado de ti en el primer instante que te vi. <br>
+    Despues que te alejaste de mi stand supe que si o si tenia que tener algo más que esa breve interaccion.
+    Comencé a buscarte por todo el Cbtis sin dar resultado, y estaba a punto de rendrime, cuando, en ese momento
+    te vi en la biblioteca con un grupito de niñas, en el cual tu sobresalias y me acerque hacia ti para pedirte tu numero
+    Me diste tu instagram pero no fue un problema. Comenzamos a charlar y a tener conversaciones fuera de lo común. Surgio
+    la posibilidad de salir y salimos... <br>
+    Nuestra primera cita fue el 14 de marzo; (perdon por ser preciso con las fechas, pero son importantes para mi)...
+    Ese dia estaba muy nerviso por verte, fuimos por un helao y aunque al final te incomode por un breve momento, yo regrese tan 
+    feliz y emocionado, nunca habia sentido una emocion tan grande como ese día. Ese mismo instante entendi que no queria ser un 
+    simple amigo, sino querer lograr algo mas... <br>
+  </div>
+
+  <div class="btn-inferior">
+    <button onclick="location.href='tu.html'">Continuar historia ---></button>
+  </div>
+
+  <iframe src="musica.html" style="display:none;" id="music-frame"></iframe>
+
+  <script src="script.js"></script>
+
+  <!-- Script para iniciar música automáticamente -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Intentar reproducir al cargar
+    window.addEventListener("load", () => {
+      music.play().catch(() => {
+        // Si el navegador bloquea, iniciar en el primer clic/toque
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("touchstart", () => music.play(), { once: true });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

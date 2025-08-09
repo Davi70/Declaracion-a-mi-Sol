@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra historia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="background"></canvas>
+
+  <div class="texto-recuadro">
+    <center><h1>Nuestra historia🧡📖</h1></center>
+   Todo comenzo en el momento menos esperado <br>
+    Nuestra historia a penas comienza, y no quiero que nada de esto llegue a terminar, te quiero siempre en mi vida. <br>
+    Lo que destaca de esta historia es toda la perseverancia que me toco pasar, a pesar de que me mandaste directo y 
+    bien bonito a la friendzone, habia algo que no me permitia irme, como si el dstino supiera de nosotros en el futuro
+    Y me quede, sabiendo que algo nos depararia en el futuro, y de algo sirvio poruqe estamos aqui, juntos los dos
+    <br><br>
+
+    YA CASI TERMINA ESTA PAGINA... SE APROXIMA ALGO BUENO
+  </div>
+
+  <div class="btn-inferior">
+    <button onclick="location.href='recuerdos.html'">Continuar historia ---></button>
+  </div>
+
+  <iframe src="musica.html" style="display:none;" id="music-frame"></iframe>
+
+  <script src="script.js"></script>
+
+  <!-- Script para iniciar música automáticamente -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Intentar reproducir al cargar
+    window.addEventListener("load", () => {
+      music.play().catch(() => {
+        // Si el navegador bloquea, iniciar en el primer clic/toque
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("touchstart", () => music.play(), { once: true });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

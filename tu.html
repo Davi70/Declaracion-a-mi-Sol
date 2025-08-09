@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Por qué tú?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="background"></canvas>
+
+  <div class="texto-recuadro">
+    <center><h1>¿Por qué tu?🧡</h1></center>
+        Solamente tu me haces senir cosas que nunca habia sentido por alguien <br>
+    Te elijo solamente a ti porque despiertas emociones en mi, me haces senir tan especial <br>
+    Tu, porque eres lo que he estado buscando siempre. <br>
+    Tu y nadie mas que tu. <br>
+    Porque la primera vez que te bese supe que eras solamente para mi: <br>
+    _____ese dia estaba tan nervioso, y tu tan bonita como siempre, y es el mejor recuerdo que quiero tener y tendre
+    
+    ... <br>
+  </div>
+
+  <div class="btn-inferior">
+    <button onclick="location.href='historia.html'">Continuar historia ---></button>
+  </div>
+
+  <iframe src="musica.html" style="display:none;" id="music-frame"></iframe>
+
+  <script src="script.js"></script>
+
+  <!-- Script para iniciar música automáticamente -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Intentar reproducir al cargar
+    window.addEventListener("load", () => {
+      music.play().catch(() => {
+        // Si el navegador bloquea, iniciar en el primer clic/toque
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("touchstart", () => music.play(), { once: true });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

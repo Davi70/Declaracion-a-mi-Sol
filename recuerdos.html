@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros recuerdos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <canvas id="background"></canvas>
+
+  <div id="encabezado-container">
+    <div id="brillo">¡Nuestros Mejores Recuerdos 💞</div>
+  </div>
+  
+  <div class="galeria">
+    <img src="1.jpg">
+    <img src="2.jpg">
+    <img src="3.jpg">
+    <img src="4.jpg">
+    <img src="5.jpg">
+    <img src="6.jpg">
+  </div>
+
+  <div class="btn-inferior">
+    <button onclick="location.href='declaracion.html'">Lo mejor para el final ---></button>
+  </div>
+
+  <iframe src="musica.html" style="display:none;" id="music-frame"></iframe>
+
+  <script src="script.js"></script>
+
+  <!-- Script para iniciar música automáticamente -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Intentar reproducir al cargar
+    window.addEventListener("load", () => {
+      music.play().catch(() => {
+        // Si el navegador bloquea, iniciar en el primer clic/toque
+        document.body.addEventListener("click", () => music.play(), { once: true });
+        document.body.addEventListener("touchstart", () => music.play(), { once: true });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
